@@ -7,7 +7,7 @@
 <?php if ($offers): ?>
 <p class="note"><?= $stats['count'] ? 'В расчёт входят доступные предложения. Для каждого магазина взята последняя запись к выбранной дате.' : 'По последним наблюдениям товар закончился во всех магазинах.' ?></p>
 <div class="table-scroll"><table><thead><tr><th>Магазин</th><th>Артикул</th><th>Дата записи</th><th>Наличие</th><th class="right">Цена</th></tr></thead><tbody>
-<?php foreach ($offers as $offer): ?><tr class="<?= $offer['in_stock'] ? '' : 'unavailable' ?>"><th scope="row"><?= h($offer['shop']) ?></th><td><?= h($offer['sku']) ?></td><td><?= h($offer['day']) ?></td><td><?= $offer['in_stock'] ? 'В наличии' : 'Нет в наличии' ?></td><td class="right <?= $offer['in_stock'] && (int) $offer['price_kop'] === $stats['min'] ? 'best' : '' ?>"><?= money((int) $offer['price_kop']) ?></td></tr><?php endforeach; ?>
+<?php foreach ($offers as $offer): ?><tr class="<?= $offer['in_stock'] ? '' : 'unavailable' ?>"><th scope="row"><?php if ($offer['source_url']): ?><a class="source" href="<?= h($offer['source_url']) ?>" target="_blank" rel="noopener noreferrer"><?= h($offer['shop']) ?> ↗</a><?php else: ?><?= h($offer['shop']) ?><?php endif; ?></th><td><?= h($offer['sku']) ?></td><td><?= h($offer['day']) ?></td><td><?= $offer['in_stock'] ? 'В наличии' : 'Нет в наличии' ?></td><td class="right <?= $offer['in_stock'] && (int) $offer['price_kop'] === $stats['min'] ? 'best' : '' ?>"><?= money((int) $offer['price_kop']) ?></td></tr><?php endforeach; ?>
 </tbody></table></div>
 <?php else: ?><p class="empty">К выбранной дате наблюдений по этой модели ещё нет.</p><?php endif; ?>
 <h2 class="history-title">История наблюдений</h2>

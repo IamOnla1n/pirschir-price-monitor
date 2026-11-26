@@ -8,7 +8,7 @@
 <div class="cards">
 <?php foreach ($products as $item): ?>
   <a class="card" href="<?= linkTo(['page'=>'product','code'=>$item['code'],'date'=>$day]) ?>">
-    <p class="overline"><?= h($item['category']) ?></p><h2><?= h($item['name']) ?></h2><p class="code"><?= h($item['code']) ?></p>
+    <p class="overline"><?= h($item['category']) ?> · <?= $item['source_count'] ? 'Данные магазинов' : 'Учебный набор' ?></p><h2><?= h($item['name']) ?></h2><p class="code"><?= h($item['code']) ?></p>
     <div class="card-price"><?= $item['minimum'] !== null ? 'от ' . money((int) $item['minimum']) : '—' ?></div>
     <div class="card-foot"><span><?= $item['known_count'] ? 'В наличии у магазинов: ' . (int) $item['available_count'] : 'Наблюдений ещё нет' ?></span><span aria-hidden="true">→</span></div>
   </a>

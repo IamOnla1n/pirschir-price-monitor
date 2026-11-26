@@ -1,6 +1,7 @@
 param(
-    [ValidateSet('Serve', 'Init', 'Import', 'Check')][string] $Action = 'Serve',
+    [ValidateSet('Serve', 'Init', 'Import', 'Refresh', 'Register', 'Check')][string] $Action = 'Serve',
     [string] $Csv,
+    [string] $MapFile,
     [ValidateRange(1, 65535)][int] $Port = 8080
 )
 $ErrorActionPreference = 'Stop'
@@ -33,7 +34,7 @@ if (-not (Test-Path -LiteralPath $ready) -or -not (Test-Path -LiteralPath $phpEx
     if ($LASTEXITCODE -ne 0) { throw 'Could not unpack the PHP runtime.' }
     Set-Content -LiteralPath $ready -Value $digest -Encoding ASCII
 }
-$phpOptions = @('-n', '-d', "extension_dir=$runtimeDir\ext", '-d', 'extension=pdo_sqlite')
+$phpOptions = @('-n', '-d', "extension_dir=$runtimeDir\ext", '-d', 'extension=pdo_sqlite', '-d', 'extension=curl')
 $console = Join-Path $PSScriptRoot 'bin\console.php'
 if ($Action -eq 'Check') {
     & $phpExe @phpOptions (Join-Path $PSScriptRoot 'tests\check.php')
@@ -44,6 +45,15 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 if ($Action -eq 'Import') {
     if (-not $Csv) { throw 'Provide the file path with -Csv.' }
     & $phpExe @phpOptions $console import $Csv
+    exit $LASTEXITCODE
+}
+if ($Action -eq 'Refresh') {
+    & $phpExe @phpOptions $console refresh
+    exit $LASTEXITCODE
+}
+if ($Action -eq 'Register') {
+    if (-not $MapFile) { throw 'Provide the mapping file with -MapFile.' }
+    & $phpExe @phpOptions $console register $MapFile
     exit $LASTEXITCODE
 }
 if ($Action -eq 'Serve') {

@@ -62,6 +62,7 @@ th, td { padding: 10px 13px; border-bottom: 1px solid var(--line); white-space: 
 thead th { color: var(--muted); background: #eef1ed; font-size: 13px; }
 .right { text-align: right; }
 .best { font-weight: 730; color: var(--teal); }
+.source { color: var(--teal); text-underline-offset: 3px; }
 .unavailable { color: #59666c; }
 .history-title { margin: 26px 0 12px; }
 .reading { max-width: 680px; }

@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 require_once dirname(__DIR__) . '/src/Database.php';
 require_once dirname(__DIR__) . '/src/ImportPrices.php';
+require_once dirname(__DIR__) . '/src/RetailSources.php';
 
 try {
     $root = dirname(__DIR__);
@@ -11,20 +12,26 @@ try {
         case 'init':
             $message = Database::write($db, function () use ($root, $db): string {
                 $version = (int) $db->query('PRAGMA user_version')->fetchColumn();
-                if ($version === 2) {
+                if ($version === 3) {
                     return 'База уже готова.';
                 }
-                if (!in_array($version, [0, 1], true)) {
+                if (!in_array($version, [0, 1, 2], true)) {
                     throw new RuntimeException('Неизвестная версия базы данных.');
                 }
                 if ($version === 0) {
                     $db->exec(file_get_contents($root . '/db/schema.sql'));
                     $db->exec(file_get_contents($root . '/db/catalog.sql'));
                 }
-                $db->exec(file_get_contents($root . '/db/capture.sql'));
-                [$count] = ImportPrices::read($db, $root . '/data/demo.csv');
-                $db->exec('PRAGMA user_version = 2');
-                return "База готова. Загружено наблюдений: $count.";
+                $demo = 0;
+                if ($version < 2) {
+                    $db->exec(file_get_contents($root . '/db/capture.sql'));
+                    [$demo] = ImportPrices::read($db, $root . '/data/demo.csv');
+                }
+                $db->exec(file_get_contents($root . '/db/sources.sql'));
+                RetailSources::register($db, $root . '/data/retail-sources.json');
+                [$retail] = ImportPrices::read($db, $root . '/data/retail-2026-11-26.csv');
+                $db->exec('PRAGMA user_version = 3');
+                return "База готова. Добавлено учебных наблюдений: $demo, наблюдений магазинов: $retail.";
             });
             echo $message, PHP_EOL;
             break;
@@ -35,8 +42,16 @@ try {
             [$added, $repeated] = Database::write($db, fn() => ImportPrices::read($db, $argv[2]));
             echo "Добавлено: $added. Совпавших повторов: $repeated.", PHP_EOL;
             break;
+        case 'refresh':
+            [$added, $repeated] = RetailSources::refresh($db);
+            echo "Добавлено: $added. Совпавших повторов: $repeated.", PHP_EOL;
+            break;
+        case 'register':
+            $count = Database::write($db, fn() => RetailSources::register($db, $argv[2] ?? ''));
+            echo "Зарегистрировано карточек: $count.", PHP_EOL;
+            break;
         default:
-            throw new InvalidArgumentException('Команды: init или import путь_к_файлу.csv');
+            throw new InvalidArgumentException('Команды: init, import файл.csv, register соответствия.json или refresh');
     }
 } catch (Throwable $error) {
     fwrite(STDERR, $error->getMessage() . PHP_EOL);
