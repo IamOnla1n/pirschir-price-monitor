@@ -41,7 +41,7 @@ input[type='search'] { width: min(52vw, 335px); }
 button { border: 1px solid var(--teal); background: var(--teal); color: #fff; font-weight: 650; cursor: pointer; }
 button:hover { background: #034c48; }
 a:focus-visible, input:focus-visible, button:focus-visible { outline: 3px solid #b26a25; outline-offset: 3px; }
-.cards { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cards { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .card { background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--teal); border-radius: 5px; padding: 22px; color: var(--ink); }
 .card:hover { border-color: var(--teal); }
 .card h2 { margin: 13px 0 6px; }

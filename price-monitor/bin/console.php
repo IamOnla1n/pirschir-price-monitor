@@ -11,16 +11,19 @@ try {
         case 'init':
             $message = Database::write($db, function () use ($root, $db): string {
                 $version = (int) $db->query('PRAGMA user_version')->fetchColumn();
-                if ($version === 1) {
+                if ($version === 2) {
                     return 'База уже готова.';
                 }
-                if ($version !== 0) {
+                if (!in_array($version, [0, 1], true)) {
                     throw new RuntimeException('Неизвестная версия базы данных.');
                 }
-                $db->exec(file_get_contents($root . '/db/schema.sql'));
-                $db->exec(file_get_contents($root . '/db/catalog.sql'));
+                if ($version === 0) {
+                    $db->exec(file_get_contents($root . '/db/schema.sql'));
+                    $db->exec(file_get_contents($root . '/db/catalog.sql'));
+                }
+                $db->exec(file_get_contents($root . '/db/capture.sql'));
                 [$count] = ImportPrices::read($db, $root . '/data/demo.csv');
-                $db->exec('PRAGMA user_version = 1');
+                $db->exec('PRAGMA user_version = 2');
                 return "База готова. Загружено наблюдений: $count.";
             });
             echo $message, PHP_EOL;

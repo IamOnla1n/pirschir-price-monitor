@@ -1,5 +1,5 @@
-<div class="intro"><p class="overline">Сравнение предложений</p><h1>Каталог товаров</h1>
-<p>Выберите модель, чтобы сравнить магазины и посмотреть историю наблюдений.</p></div>
+<div class="intro"><p class="overline">Оборудование для игровой студии</p><h1>Каталог товаров</h1>
+<p>Накопители для монтажа, карты захвата игрового видео и периферия. Выберите модель для сравнения цен.</p></div>
 <form class="filters" method="get" action="./">
   <label>Название или код<input type="search" name="q" value="<?= h($search) ?>" placeholder="Например, Atlas A1"></label>
   <label>Цены на дату<input type="date" required name="date" value="<?= h($day) ?>"></label>
