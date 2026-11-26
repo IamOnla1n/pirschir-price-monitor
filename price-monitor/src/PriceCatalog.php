@@ -1,0 +1,90 @@
+<?php
+declare(strict_types=1);
+
+final class PriceCatalog
+{
+    public function __construct(private readonly PDO $db) {}
+
+    // Отбираем последнее наблюдение каждого предложения. Наличие проверяется позже.
+    private const SNAPSHOT = <<<'SQL'
+        WITH ranked AS (
+            SELECT offer_id, day, price_kop, in_stock,
+                   ROW_NUMBER() OVER (PARTITION BY offer_id ORDER BY day DESC) AS position
+              FROM observations WHERE day <= :day
+        ), latest AS (SELECT * FROM ranked WHERE position = 1)
+        SQL;
+
+    public function lastDay(): string
+    {
+        return $this->db->query('SELECT MAX(day) FROM observations')->fetchColumn()
+            ?: (new DateTimeImmutable('now', new DateTimeZone('Europe/Moscow')))->format('Y-m-d');
+    }
+
+    public function products(string $day, string $search): array
+    {
+        $query = $this->db->prepare(self::SNAPSHOT . <<<'SQL'
+
+            SELECT p.*, COUNT(l.offer_id) AS known_count,
+                   SUM(CASE WHEN l.in_stock = 1 THEN 1 ELSE 0 END) AS available_count,
+                   MIN(CASE WHEN l.in_stock = 1 THEN l.price_kop END) AS minimum
+              FROM products p LEFT JOIN offers o ON o.product_code = p.code
+              LEFT JOIN latest l ON l.offer_id = o.id
+             GROUP BY p.code, p.name, p.category ORDER BY p.code
+            SQL);
+        $query->execute(['day' => $day]);
+        $rows = $query->fetchAll();
+        if ($search === '') {
+            return $rows;
+        }
+        $pattern = '/' . preg_quote($search, '/') . '/iu';
+        return array_values(array_filter($rows, static fn(array $row): bool =>
+            preg_match($pattern, $row['name'] . ' ' . $row['category'] . ' ' . $row['code']) === 1
+        ));
+    }
+
+    public function product(string $code): ?array
+    {
+        $query = $this->db->prepare('SELECT * FROM products WHERE code = ?');
+        $query->execute([$code]);
+        return $query->fetch() ?: null;
+    }
+
+    public function offers(string $code, string $day): array
+    {
+        $query = $this->db->prepare(self::SNAPSHOT . <<<'SQL'
+
+            SELECT s.name AS shop, o.sku, l.day, l.price_kop, l.in_stock
+              FROM latest l JOIN offers o ON o.id = l.offer_id JOIN shops s ON s.code = o.shop_code
+             WHERE o.product_code = :code ORDER BY l.in_stock DESC, l.price_kop, s.name
+            SQL);
+        $query->execute(['code' => $code, 'day' => $day]);
+        return $query->fetchAll();
+    }
+
+    public function history(string $code, string $day): array
+    {
+        $query = $this->db->prepare(<<<'SQL'
+            SELECT h.day, s.name AS shop, h.price_kop, h.in_stock
+              FROM observations h JOIN offers o ON h.offer_id = o.id JOIN shops s ON s.code = o.shop_code
+             WHERE o.product_code = ? AND h.day <= ? ORDER BY h.day DESC, s.name
+            SQL);
+        $query->execute([$code, $day]);
+        return $query->fetchAll();
+    }
+
+    public static function statistics(array $offers): array
+    {
+        $prices = [];
+        foreach ($offers as $offer) {
+            if ((int) $offer['in_stock'] === 1) {
+                $prices[] = (int) $offer['price_kop'];
+            }
+        }
+        if (!$prices) {
+            return ['count' => 0, 'min' => null, 'max' => null, 'spread' => null];
+        }
+        $min = min($prices);
+        $max = max($prices);
+        return ['count' => count($prices), 'min' => $min, 'max' => $max, 'spread' => $max - $min];
+    }
+}
