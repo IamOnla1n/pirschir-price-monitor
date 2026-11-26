@@ -5,13 +5,14 @@ $root = dirname(__DIR__);
 require_once $root . '/src/Database.php';
 require_once $root . '/src/PriceCatalog.php';
 require_once $root . '/src/ImportPrices.php';
+require_once $root . '/src/RetailSources.php';
 
 function emptyCatalog(string $root): PDO
 {
     // Каждое соединение получает отдельную временную базу в памяти процесса.
     putenv('PRICE_DB=:memory:');
     $db = Database::open();
-    foreach (['schema', 'catalog', 'capture'] as $file) {
+    foreach (['schema', 'catalog', 'capture', 'sources'] as $file) {
         $db->exec(file_get_contents($root . '/db/' . $file . '.sql'));
     }
     return $db;
@@ -30,6 +31,9 @@ $db = emptyCatalog($root);
 expectSame(Database::write($db, fn() => ImportPrices::read($db, $demo)), [20, 0], 'первичная загрузка');
 expectSame(Database::write($db, fn() => ImportPrices::read($db, $demo)), [0, 20], 'повторная загрузка');
 $catalog = new PriceCatalog($db);
+$mapping = $root . '/data/retail-sources.json';
+expectSame(Database::write($db, fn() => RetailSources::register($db, $mapping)), 2, 'регистрация источников');
+expectSame(Database::write($db, fn() => ImportPrices::read($db, $root . '/data/retail-2026-11-26.csv')), [2, 0], 'сохранённый срез магазинов');
 foreach ([
     ['ATLAS-1T', '2026-11-20', [3, 749000, 780000, 31000]],
     ['ATLAS-1T', '2026-11-24', [2, 710000, 730000, 20000]],
@@ -39,6 +43,7 @@ foreach ([
     ['ATLAS-1T', '2026-11-19', [0, null, null, null]],
     ['CAP-C60', '2026-11-20', [1, 895000, 895000, 0]],
     ['CAP-C60', '2026-11-25', [2, 869000, 879000, 10000]],
+    ['RAZER-SEIREN-V3-MINI-BK', '2026-11-26', [2, 567600, 599000, 31400]],
 ] as [$code, $day, $expected]) {
     $offers = $catalog->offers($code, $day);
     $stats = PriceCatalog::statistics($offers);
@@ -55,3 +60,6 @@ try {
     expectSame(str_starts_with($error->getMessage(), 'Запись 3.'), true, 'конфликт в указанной записи');
 }
 expectSame((int) $conflictDb->query('SELECT count(*) FROM observations')->fetchColumn(), 1, 'откат новых записей при конфликте');
+
+require __DIR__ . '/sources.php';
+require __DIR__ . '/history.php';
