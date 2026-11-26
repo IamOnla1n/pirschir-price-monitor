@@ -52,11 +52,12 @@ final class RetailSources
             throw new UnexpectedValueException('Пустая или нечитаемая страница товара.');
         }
         $xpath = new DOMXPath($doc);
-        foreach ($xpath->query('//*[@itemtype and contains(@itemtype,"schema.org/Product")]') as $product) {
+        $products = $xpath->query('//*[@itemtype and contains(@itemtype,"schema.org/Product")]');
+        foreach ($products as $product) {
             if (self::property($xpath, $product, 'sku') !== $expectedSku) {
                 continue;
             }
-            if (stripos($html, $mpn) === false) {
+            if (!self::matchesManufacturerCode($xpath, $product, $mpn, $products->length === 1)) {
                 throw new UnexpectedValueException('Не подтверждён артикул производителя.');
             }
             $offers = $xpath->query('.//*[@itemtype and contains(@itemtype,"schema.org/Offer")]', $product);
@@ -76,6 +77,27 @@ final class RetailSources
             return [self::property($xpath, $node, 'price'), $stock];
         }
         throw new UnexpectedValueException('Не найден товар с указанным артикулом магазина.');
+    }
+
+    private static function matchesManufacturerCode(DOMXPath $xpath, DOMNode $product, string $expected, bool $singleProduct): bool
+    {
+        $mpnFields = $xpath->query('.//*[@itemprop="mpn"]', $product);
+        if ($mpnFields->length > 0) {
+            return strcasecmp(self::property($xpath, $product, 'mpn'), $expected) === 0;
+        }
+        foreach ($xpath->query('.//*[@itemprop="additionalProperty"]', $product) as $property) {
+            $name = self::property($xpath, $property, 'name');
+            if (preg_match('/^(артикул производителя|код производителя|manufacturer part number|mpn)$/iu', $name)) {
+                return strcasecmp(self::property($xpath, $property, 'value'), $expected) === 0;
+            }
+        }
+        // Некоторые магазины указывают код только в основном заголовке карточки.
+        $headings = $xpath->query('//h1');
+        if (!$singleProduct || $headings->length !== 1) {
+            return false;
+        }
+        $pattern = '/(?<![a-z0-9_-])' . preg_quote($expected, '/') . '(?![a-z0-9_-])/i';
+        return preg_match($pattern, $headings->item(0)->textContent) === 1;
     }
 
     private static function property(DOMXPath $xpath, DOMNode $scope, string $property): string

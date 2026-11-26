@@ -10,6 +10,24 @@ $html = '<article itemscope itemtype="https://schema.org/Product">
 $mpn = 'RZ19-05050100-R3M1';
 expectSame(RetailSources::observation($html, '22196', $mpn), ['5990', 1], 'разбор цены и наличия');
 expectSame(RetailSources::observation(str_replace('InStock', 'OutOfStock', $html), '22196', $mpn), ['5990', 0], 'явное отсутствие на сайте');
+$withoutMpn = str_replace('<span itemprop="mpn">' . $mpn . '</span>', '', $html);
+$specification = '<div itemprop="additionalProperty"><span itemprop="name">MPN</span><span itemprop="value">' . $mpn . '</span></div>';
+expectSame(RetailSources::observation(str_replace('</article>', $specification . '</article>', $withoutMpn), '22196', $mpn),
+    ['5990', 1], 'артикул из характеристики основной карточки');
+expectSame(RetailSources::observation('<h1>Микрофон [' . $mpn . ']</h1>' . $withoutMpn, '22196', $mpn),
+    ['5990', 1], 'артикул в заголовке страницы одного товара');
+foreach ([
+    'артикул только в блоке похожих товаров' => $withoutMpn . '<aside>' . $mpn . '</aside>',
+    'другая модификация с похожим артикулом' => '<h1>' . $mpn . '-WHITE</h1>' . $withoutMpn,
+    'противоречие между полем MPN и заголовком' => '<h1>' . $mpn . '</h1>' . str_replace($mpn, 'OTHER', $html),
+] as $reason => $card) {
+    try {
+        RetailSources::observation($card, '22196', $mpn);
+        throw new RuntimeException('Ошибочное сопоставление: ' . $reason);
+    } catch (UnexpectedValueException $error) {
+        expectSame($error->getMessage(), 'Не подтверждён артикул производителя.', $reason);
+    }
+}
 foreach (['22196' => '777', $mpn => 'другая модель', 'RUB' => 'USD', 'InStock' => 'Unknown'] as $from => $to) {
     $changed = str_replace((string) $from, $to, $html);
     try {
