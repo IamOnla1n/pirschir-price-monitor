@@ -1,0 +1,57 @@
+<?php
+declare(strict_types=1);
+
+$root = dirname(__DIR__);
+require_once $root . '/src/Database.php';
+require_once $root . '/src/PriceCatalog.php';
+require_once $root . '/src/ImportPrices.php';
+
+function emptyCatalog(string $root): PDO
+{
+    // Каждое соединение получает отдельную временную базу в памяти процесса.
+    putenv('PRICE_DB=:memory:');
+    $db = Database::open();
+    foreach (['schema', 'catalog', 'capture'] as $file) {
+        $db->exec(file_get_contents($root . '/db/' . $file . '.sql'));
+    }
+    return $db;
+}
+
+function expectSame(mixed $actual, mixed $expected, string $scenario): void
+{
+    if ($actual !== $expected) {
+        throw new RuntimeException('Не пройдена проверка: ' . $scenario);
+    }
+    echo 'OK — ', $scenario, PHP_EOL;
+}
+
+$demo = $root . '/data/demo.csv';
+$db = emptyCatalog($root);
+expectSame(Database::write($db, fn() => ImportPrices::read($db, $demo)), [20, 0], 'первичная загрузка');
+expectSame(Database::write($db, fn() => ImportPrices::read($db, $demo)), [0, 20], 'повторная загрузка');
+$catalog = new PriceCatalog($db);
+foreach ([
+    ['ATLAS-1T', '2026-11-20', [3, 749000, 780000, 31000]],
+    ['ATLAS-1T', '2026-11-24', [2, 710000, 730000, 20000]],
+    ['ATLAS-1T', '2026-11-25', [2, 699000, 719000, 20000]],
+    ['ATLAS-2T', '2026-11-25', [2, 1159050, 1159050, 0]],
+    ['LINE-K68', '2026-11-25', [0, null, null, null]],
+    ['ATLAS-1T', '2026-11-19', [0, null, null, null]],
+    ['CAP-C60', '2026-11-20', [1, 895000, 895000, 0]],
+    ['CAP-C60', '2026-11-25', [2, 869000, 879000, 10000]],
+] as [$code, $day, $expected]) {
+    $offers = $catalog->offers($code, $day);
+    $stats = PriceCatalog::statistics($offers);
+    expectSame([$stats['count'], $stats['min'], $stats['max'], $stats['spread']], $expected, "$code на $day");
+}
+
+$conflictDb = emptyCatalog($root);
+$conflictDb->exec("INSERT INTO observations (offer_id, day, price_kop, in_stock)
+                    SELECT id, '2026-11-20', 900000, 1 FROM offers WHERE shop_code = 'MAYAK' AND sku = 'SSD-11'");
+try {
+    Database::write($conflictDb, fn() => ImportPrices::read($conflictDb, $demo));
+    throw new RuntimeException('Ожидался конфликт со второй строкой данных.');
+} catch (InvalidArgumentException $error) {
+    expectSame(str_starts_with($error->getMessage(), 'Запись 3.'), true, 'конфликт в указанной записи');
+}
+expectSame((int) $conflictDb->query('SELECT count(*) FROM observations')->fetchColumn(), 1, 'откат новых записей при конфликте');

@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('Serve', 'Init', 'Import')][string] $Action = 'Serve',
+    [ValidateSet('Serve', 'Init', 'Import', 'Check')][string] $Action = 'Serve',
     [string] $Csv,
     [ValidateRange(1, 65535)][int] $Port = 8080
 )
@@ -35,6 +35,10 @@ if (-not (Test-Path -LiteralPath $ready) -or -not (Test-Path -LiteralPath $phpEx
 }
 $phpOptions = @('-n', '-d', "extension_dir=$runtimeDir\ext", '-d', 'extension=pdo_sqlite')
 $console = Join-Path $PSScriptRoot 'bin\console.php'
+if ($Action -eq 'Check') {
+    & $phpExe @phpOptions (Join-Path $PSScriptRoot 'tests\check.php')
+    exit $LASTEXITCODE
+}
 & $phpExe @phpOptions $console init
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 if ($Action -eq 'Import') {
