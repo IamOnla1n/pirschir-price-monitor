@@ -10,5 +10,83 @@
     "product": "RAZER-SEIREN-V3-MINI-BK", "name": "Razer Seiren V3 Mini, чёрный", "category": "Микрофон",
     "mpn": "RZ19-05050100-R3M1",
     "url": "https://www.xcom-shop.ru/razer_seiren_v3_mini_1179366.html"
+  },
+  {
+    "shop": "KNS", "shop_name": "KNS", "sku": "793581",
+    "product": "RAZER-SEIREN-V3-MINI-BK", "name": "Razer Seiren V3 Mini, чёрный", "category": "Микрофон",
+    "mpn": "RZ19-05050100-R3M1",
+    "url": "https://www.kns.ru/product/mikrofon-razer-seiren-v3-mini-rz19-05050100-r3m1/"
+  },
+  {
+    "shop": "4FRAG", "shop_name": "4FRAG", "sku": "22193",
+    "product": "RAZER-SEIREN-V3-CHROMA", "name": "Razer Seiren V3 Chroma", "category": "Микрофон",
+    "mpn": "RZ19-05060100-R3M1",
+    "url": "https://4frag.ru/catalog/mikrofony/mikrofon_razer_seiren_v3_chroma/"
+  },
+  {
+    "shop": "XCOM", "shop_name": "XCOM-SHOP", "sku": "1115763",
+    "product": "RAZER-SEIREN-V3-CHROMA", "name": "Razer Seiren V3 Chroma", "category": "Микрофон",
+    "mpn": "RZ19-05060100-R3M1",
+    "url": "https://www.xcom-shop.ru/razer_seiren_v3_chroma_1115763.html"
+  },
+  {
+    "shop": "KNS", "shop_name": "KNS", "sku": "793580",
+    "product": "RAZER-SEIREN-V3-CHROMA", "name": "Razer Seiren V3 Chroma", "category": "Микрофон",
+    "mpn": "RZ19-05060100-R3M1",
+    "url": "https://www.kns.ru/product/mikrofon-razer-seiren-v3-chroma-rz19-05060100-r3m1/"
+  },
+  {
+    "shop": "4FRAG", "shop_name": "4FRAG", "sku": "23372",
+    "product": "RAZER-SEIREN-V2-X", "name": "Razer Seiren V2 X", "category": "Микрофон",
+    "mpn": "RZ19-04050100-R3M1",
+    "url": "https://4frag.ru/catalog/mikrofony/mikrofon_razer_seiren_v2_x/"
+  },
+  {
+    "shop": "XCOM", "shop_name": "XCOM-SHOP", "sku": "906105",
+    "product": "RAZER-SEIREN-V2-X", "name": "Razer Seiren V2 X", "category": "Микрофон",
+    "mpn": "RZ19-04050100-R3M1",
+    "url": "https://www.xcom-shop.ru/razer_seiren_v2_x_906105.html"
+  },
+  {
+    "shop": "KNS", "shop_name": "KNS", "sku": "795010",
+    "product": "RAZER-SEIREN-V2-X", "name": "Razer Seiren V2 X", "category": "Микрофон",
+    "mpn": "RZ19-04050100-R3M1",
+    "url": "https://www.kns.ru/product/mikrofon-razer-seiren-v2-x-rz19-04050100-r3m1/"
+  },
+  {
+    "shop": "4FRAG", "shop_name": "4FRAG", "sku": "23847",
+    "product": "RAZER-KIYO-V2-X-BK", "name": "Razer Kiyo V2 X, чёрная", "category": "Веб-камера",
+    "mpn": "RZ19-05380100-R3M1",
+    "url": "https://4frag.ru/catalog/striming/veb_kamery/veb_kamera_razer_kiyo_v2_x_black/"
+  },
+  {
+    "shop": "XCOM", "shop_name": "XCOM-SHOP", "sku": "1305755",
+    "product": "RAZER-KIYO-V2-X-BK", "name": "Razer Kiyo V2 X, чёрная", "category": "Веб-камера",
+    "mpn": "RZ19-05380100-R3M1",
+    "url": "https://www.xcom-shop.ru/razer_kiyo_v2_x_1305755.html"
+  },
+  {
+    "shop": "KNS", "shop_name": "KNS", "sku": "794661",
+    "product": "RAZER-KIYO-V2-X-BK", "name": "Razer Kiyo V2 X, чёрная", "category": "Веб-камера",
+    "mpn": "RZ19-05380100-R3M1",
+    "url": "https://www.kns.ru/product/veb-kamera-razer-kiyo-v2-x-rz19-05380100-r3m1/"
+  },
+  {
+    "shop": "4FRAG", "shop_name": "4FRAG", "sku": "18757",
+    "product": "RAZER-KIYO-PRO", "name": "Razer Kiyo Pro", "category": "Веб-камера",
+    "mpn": "RZ19-03640100-R3M1",
+    "url": "https://4frag.ru/catalog/striming/veb_kamery/veb_kamera_razer_kiyo_pro/"
+  },
+  {
+    "shop": "XCOM", "shop_name": "XCOM-SHOP", "sku": "906107",
+    "product": "RAZER-KIYO-PRO", "name": "Razer Kiyo Pro", "category": "Веб-камера",
+    "mpn": "RZ19-03640100-R3M1",
+    "url": "https://www.xcom-shop.ru/razer_kiyo_pro_906107.html"
+  },
+  {
+    "shop": "KNS", "shop_name": "KNS", "sku": "653610",
+    "product": "RAZER-KIYO-PRO", "name": "Razer Kiyo Pro", "category": "Веб-камера",
+    "mpn": "RZ19-03640100-R3M1",
+    "url": "https://www.kns.ru/product/veb-kamera-razer-kiyo-pro-rz19-03640100-r3m1/"
   }
 ]

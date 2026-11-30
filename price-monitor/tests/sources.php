@@ -10,6 +10,11 @@ $html = '<article itemscope itemtype="https://schema.org/Product">
 $mpn = 'RZ19-05050100-R3M1';
 expectSame(RetailSources::observation($html, '22196', $mpn), ['5990', 1], 'разбор цены и наличия');
 expectSame(RetailSources::observation(str_replace('InStock', 'OutOfStock', $html), '22196', $mpn), ['5990', 0], 'явное отсутствие на сайте');
+expectSame(RetailSources::observation(str_replace('InStock', 'SoldOut', $html), '22196', $mpn), ['5990', 0], 'товар распродан');
+$shipping = '<div itemprop="shippingDetails" itemscope itemtype="https://schema.org/OfferShippingDetails"></div>'
+    . '<meta itemprop="itemCondition" itemscope itemtype="http://schema.org/OfferItemCondition" content="NewCondition">';
+expectSame(RetailSources::observation(str_replace('</div></article>', $shipping . '</div></article>', $html), '22196', $mpn),
+    ['5990', 1], 'условия доставки внутри предложения не считаются вторым предложением');
 $withoutMpn = str_replace('<span itemprop="mpn">' . $mpn . '</span>', '', $html);
 $specification = '<div itemprop="additionalProperty"><span itemprop="name">MPN</span><span itemprop="value">' . $mpn . '</span></div>';
 expectSame(RetailSources::observation(str_replace('</article>', $specification . '</article>', $withoutMpn), '22196', $mpn),

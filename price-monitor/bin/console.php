@@ -12,10 +12,10 @@ try {
         case 'init':
             $message = Database::write($db, function () use ($root, $db): string {
                 $version = (int) $db->query('PRAGMA user_version')->fetchColumn();
-                if ($version === 4) {
+                if ($version === 5) {
                     return 'База уже готова.';
                 }
-                if (!in_array($version, [0, 1, 2, 3], true)) {
+                if (!in_array($version, [0, 1, 2, 3, 4], true)) {
                     throw new RuntimeException('Неизвестная версия базы данных.');
                 }
                 if ($version === 0) {
@@ -33,11 +33,17 @@ try {
                     RetailSources::register($db, $root . '/data/retail-sources.json');
                     [$retail] = ImportPrices::read($db, $root . '/data/retail-2026-11-26.csv');
                 }
-                $db->exec(file_get_contents($root . '/db/price_archive.sql'));
-                $db->exec(file_get_contents($root . '/data/razer-history-2026-11-30.sql'));
-                $retail += (int) $db->query('SELECT changes()')->fetchColumn();
+                if ($version < 4) {
+                    $db->exec(file_get_contents($root . '/db/price_archive.sql'));
+                    $db->exec(file_get_contents($root . '/data/razer-history-2026-11-30.sql'));
+                    $retail += (int) $db->query('SELECT changes()')->fetchColumn();
+                }
+                // Версия 5: магазин KNS и ещё четыре модели Razer для студии.
+                RetailSources::register($db, $root . '/data/retail-sources.json');
+                [$december] = ImportPrices::read($db, $root . '/data/retail-2026-12-01.csv');
+                $retail += $december;
                 $archived = (int) $db->query('SELECT COUNT(*) FROM archive_prices')->fetchColumn();
-                $db->exec('PRAGMA user_version = 4');
+                $db->exec('PRAGMA user_version = 5');
                 return "База готова. Добавлено учебных наблюдений: $demo, наблюдений магазинов: $retail. Дат в архиве: $archived.";
             });
             echo $message, PHP_EOL;

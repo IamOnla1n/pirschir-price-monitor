@@ -60,7 +60,8 @@ final class RetailSources
             if (!self::matchesManufacturerCode($xpath, $product, $mpn, $products->length === 1)) {
                 throw new UnexpectedValueException('Не подтверждён артикул производителя.');
             }
-            $offers = $xpath->query('.//*[@itemtype and contains(@itemtype,"schema.org/Offer")]', $product);
+            // Точное совпадение типа: OfferShippingDetails и OfferItemCondition — не предложения.
+            $offers = $xpath->query('.//*[substring(@itemtype, string-length(@itemtype) - 15) = "schema.org/Offer"]', $product);
             if ($offers->length !== 1) {
                 throw new UnexpectedValueException('В карточке не найдено однозначное предложение.');
             }
