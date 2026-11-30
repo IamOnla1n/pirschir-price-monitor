@@ -1,94 +1,163 @@
+/* «Срез цен»: светлая витрина с ценовой линейкой — каждая цена стоит на шкале
+   между самой низкой и самой высокой, как отметка на линейке монтажного таймлайна. */
 :root {
   color-scheme: light;
-  --ink: #182b32;
-  --muted: #53676b;
-  --teal: #08645e;
-  --line: #ccd8d6;
-  --paper: #fcfcf9;
-  font-family: Inter, 'Segoe UI', Arial, sans-serif;
+  --ink: #14232b;
+  --muted: #56666d;
+  --faint: #8a979c;
+  --paper: #f3f5f4;
+  --card: #ffffff;
+  --line: #d6dedc;
+  --teal: #0b6b63;
+  --teal-dark: #064c46;
+  --teal-soft: #e3f1ed;
+  --amber: #c26a12;
+  --sold: #9aa5a9;
+  --radius: 10px;
+  --display: Bahnschrift, 'DIN Alternate', 'Segoe UI', Arial, sans-serif;
+  --body: 'Segoe UI', Inter, Arial, sans-serif;
+  --mono: Consolas, 'IBM Plex Mono', monospace;
+  font-family: var(--body);
   color: var(--ink);
   background: var(--paper);
   font-variant-numeric: tabular-nums;
 }
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
-.shell { width: min(100% - 48px, 1060px); margin-inline: auto; }
-header { background: #fff; border-bottom: 1px solid var(--line); }
-.topbar, nav, .brand, .product-head, .filters, .date-form, .card-foot, footer .shell { display: flex; align-items: center; }
-.topbar { min-height: 66px; justify-content: space-between; }
-.brand { gap: 11px; color: var(--ink); font-size: 22px; font-weight: 720; letter-spacing: -.05em; }
-.brand, nav a, .card, .back { text-decoration: none; }
-.mark { display: inline-flex; gap: 3px; height: 28px; width: 31px; align-items: end; border-bottom: 2px solid var(--teal); padding-bottom: 3px; transform: skewY(-8deg); }
-.mark i { display: block; width: 7px; background: var(--teal); height: 18px; }
-.mark i:nth-child(2) { height: 12px; }
-.mark i:nth-child(3) { height: 20px; }
-nav { gap: 24px; }
-nav a, .back { color: var(--muted); font-size: 14px; }
-nav [aria-current], .back:hover { color: var(--teal); text-decoration: underline; text-underline-offset: 5px; }
-main { flex: 1; padding-block: 35px 50px; }
-h1, h2, p, dl, dd { margin: 0; }
-h1 { font-size: clamp(33px,5vw,54px); line-height: 1.12; letter-spacing: -.05em; margin: 6px 0 12px; }
-h2 { font-size: 24px; line-height: 1.2; letter-spacing: -.025em; }
-.intro > p:last-child, .note, .empty, .reading p { color: var(--muted); line-height: 1.55; }
-.overline, .code { color: var(--teal); font-size: 13px; font-weight: 650; }
-.code { color: var(--muted); font-family: 'IBM Plex Mono', Consolas, monospace; font-size: 12px; font-weight: 400; }
-.filters, .date-form { gap: 12px; align-items: end; }
-.filters { padding: 23px 0; margin: 8px 0 10px; }
-label { display: grid; gap: 5px; color: var(--muted); font-size: 13px; font-weight: 600; }
-input, button { border-radius: 5px; min-height: 39px; padding: 8px 12px; font: inherit; font-size: 15px; }
-input { border: 1px solid #a8bab7; color: var(--ink); background: #fff; min-width: 0; }
-input[type='search'] { width: min(52vw, 335px); }
-button { border: 1px solid var(--teal); background: var(--teal); color: #fff; font-weight: 650; cursor: pointer; }
-button:hover { background: #034c48; }
-a:focus-visible, input:focus-visible, button:focus-visible { outline: 3px solid #b26a25; outline-offset: 3px; }
-.cards { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.card { background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--teal); border-radius: 5px; padding: 22px; color: var(--ink); }
-.card:hover { border-color: var(--teal); }
-.card h2 { margin: 13px 0 6px; }
-.card-price { margin-top: 32px; font-size: 28px; font-weight: 700; }
-.card-foot { justify-content: space-between; margin-top: 10px; border-top: 1px solid var(--line); padding-top: 12px; font-size: 13px; color: var(--muted); }
-.back { display: inline-block; margin-bottom: 16px; }
-.product-head { justify-content: space-between; gap: 18px; flex-wrap: wrap; }
-.metrics { display: grid; grid-template-columns: repeat(3,1fr); padding-block: 17px; background: #e8f3ef; border-block: 1px solid #b5d5c9; border-radius: 4px; margin: 16px 0 25px; }
-.metrics div { padding-inline: 24px; }
-.metrics div + div { border-left: 1px solid #aacbc4; }
-.metrics dt { font-size: 14px; color: #365959; }
-.metrics dd { font-size: clamp(22px,3.2vw,36px); font-weight: 690; margin-top: 3px; }
-.note { font-size: 14px; margin-block: 6px 11px; }
+.shell { width: min(100% - 48px, 1120px); margin-inline: auto; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+a { color: inherit; }
+
+/* Шапка */
+header { background: var(--ink); color: #fff; }
+.topbar { min-height: 64px; display: flex; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: var(--display); font-size: 22px; font-weight: 600; letter-spacing: .01em; }
+.mark { position: relative; width: 34px; height: 22px; border-bottom: 2px solid #7fd1c3; }
+.mark i { position: absolute; bottom: 0; width: 2px; background: #7fd1c3; }
+.mark i:nth-child(1) { left: 4px; height: 10px; }
+.mark i:nth-child(2) { left: 15px; height: 20px; background: #ffb35c; }
+.mark i:nth-child(3) { left: 27px; height: 14px; }
+nav { display: flex; gap: 22px; }
+.topbar nav a { color: #c5d3d6; font-size: 14px; text-decoration: none; padding-block: 6px; border-bottom: 2px solid transparent; }
+.topbar nav a:hover, .topbar nav [aria-current] { color: #fff; border-color: #7fd1c3; }
+
+main { flex: 1; padding-block: 34px 56px; }
+.overline { color: var(--teal); font-size: 13px; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; }
+.code { font-family: var(--mono); font-size: 12px; color: var(--faint); text-transform: none; letter-spacing: 0; font-weight: 400; }
+h1 { font-family: var(--display); font-weight: 600; font-size: clamp(32px, 5vw, 52px); line-height: 1.05; letter-spacing: -.01em; margin: 8px 0 12px; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 24px; margin: 34px 0 6px; }
+
+/* Каталог */
+.hero { padding-bottom: 8px; }
+.hero h1 span { color: var(--teal); }
+.lead { max-width: 640px; color: var(--muted); font-size: 17px; line-height: 1.55; }
+.filters, .date-form { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; }
+.filters { margin: 26px 0 16px; }
+label { display: grid; gap: 6px; color: var(--muted); font-size: 13px; font-weight: 600; }
+input, button { border-radius: 8px; min-height: 42px; padding: 8px 14px; font: inherit; font-size: 15px; }
+input { border: 1px solid #b9c7c4; background: #fff; color: var(--ink); min-width: 0; }
+input[type='search'] { width: min(60vw, 340px); }
+button { border: 0; background: var(--teal); color: #fff; font-weight: 650; cursor: pointer; transition: background .15s; }
+button:hover { background: var(--teal-dark); }
+a:focus-visible, input:focus-visible, button:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips a { text-decoration: none; font-size: 14px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--muted); }
+.chips a:hover { border-color: var(--teal); color: var(--teal); }
+.chips a[aria-current] { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+.group { margin-top: 34px; }
+.group-title { margin: 0 0 14px; font-size: 20px; display: flex; align-items: baseline; gap: 10px; }
+.group-title span { font-family: var(--mono); font-size: 13px; color: var(--faint); font-weight: 400; }
+.cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); }
+.card { display: flex; flex-direction: column; gap: 8px; padding: 18px 18px 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; transition: border-color .15s, transform .15s, box-shadow .15s; }
+.card:hover { border-color: var(--teal); transform: translateY(-2px); box-shadow: 0 8px 22px -14px rgba(20, 35, 43, .5); }
+.badge { align-self: flex-start; font-size: 12px; font-weight: 650; padding: 3px 8px; border-radius: 5px; background: var(--teal-soft); color: var(--teal-dark); }
+.card.demo .badge { background: #eef0ef; color: var(--muted); }
+.card h3 { font-family: var(--display); font-weight: 600; font-size: 21px; line-height: 1.2; margin-top: 4px; }
+.card .code { margin-top: -6px; }
+.card-price { font-family: var(--display); font-size: 28px; font-weight: 600; margin-top: 6px; }
+.card-price small { font-size: 15px; color: var(--muted); font-weight: 400; }
+.card-price .none { font-size: 17px; color: var(--sold); }
+.card-foot { font-size: 13px; color: var(--muted); }
+
+/* Мини-линейка в карточке каталога */
+.mini-scale { position: relative; height: 12px; margin: 2px 4px; }
+.mini-scale::before { content: ''; position: absolute; left: 0; right: 0; top: 5px; height: 2px; background: var(--line); border-radius: 2px; }
+.mini-scale i { position: absolute; left: var(--x); top: 0; width: 2px; height: 12px; margin-left: -1px; background: var(--teal); border-radius: 1px; }
+.mini-scale i.low { background: var(--amber); height: 14px; top: -1px; width: 3px; }
+.mini-scale.empty::before { background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 10px); }
+
+/* Карточка товара */
+.back { display: inline-block; margin-bottom: 14px; color: var(--muted); font-size: 14px; text-decoration: none; }
+.back:hover { color: var(--teal); }
+.product-head { display: flex; justify-content: space-between; align-items: end; gap: 18px; flex-wrap: wrap; }
+.verdict { margin: 22px 0 8px; padding: 22px 24px 18px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.metrics { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 12px; }
+.metrics div + div { border-left: 1px solid var(--line); padding-left: 20px; }
+.metrics dt { font-size: 13px; color: var(--muted); font-weight: 600; }
+.metrics dd { font-family: var(--display); font-weight: 600; font-size: clamp(24px, 3.4vw, 38px); margin-top: 4px; }
+.metric-main dd { color: var(--teal); font-size: clamp(30px, 4.4vw, 48px); }
+.metrics p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+/* Ценовая линейка — главный элемент карточки */
+.scale { margin: 22px 6px 4px; padding: 40px 0 40px; }
+.scale-track { position: relative; height: 4px; background: linear-gradient(90deg, var(--amber), var(--teal) 55%, #1f3c46); border-radius: 4px; }
+.scale-mark { position: absolute; left: var(--x); top: 50%; transform: translateX(-50%); display: grid; justify-items: center; }
+.scale-mark i { width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: var(--teal); border: 3px solid #fff; box-shadow: 0 0 0 1px var(--teal); }
+.scale-mark.sold-out i { background: #fff; box-shadow: 0 0 0 1.5px var(--sold); border-color: #fff; }
+.scale-shop, .scale-price { position: absolute; white-space: nowrap; font-size: 13px; }
+.scale-shop { bottom: 18px; color: var(--muted); font-weight: 600; }
+.scale-price { top: 16px; font-family: var(--display); font-size: 15px; font-weight: 600; }
+.scale-mark.flip .scale-shop { bottom: auto; top: 18px; }
+.scale-mark.flip .scale-price { top: auto; bottom: 16px; }
+.scale-mark.sold-out .scale-price { color: var(--sold); text-decoration: line-through; }
+.scale-key { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 12px; color: var(--muted); }
+.scale-key i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; background: var(--teal); }
+.scale-key i.sold-out { background: #fff; box-shadow: inset 0 0 0 1.5px var(--sold); }
+
+.note, .empty, .reading p { color: var(--muted); line-height: 1.55; }
+.note { font-size: 14px; margin-bottom: 12px; }
 .empty { padding: 20px 0; }
-.table-scroll { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; font-size: 15px; background: #fff; text-align: left; }
-th, td { padding: 10px 13px; border-bottom: 1px solid var(--line); white-space: nowrap; }
-thead th { color: var(--muted); background: #eef1ed; font-size: 13px; }
+.api-link { font-size: 13px; color: var(--muted); margin-top: 10px; }
+.table-scroll { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+table { border-collapse: collapse; width: 100%; font-size: 15px; text-align: left; }
+th, td { padding: 11px 14px; border-bottom: 1px solid #e6ecea; white-space: nowrap; }
+tbody tr:last-child > * { border-bottom: 0; }
+thead th { color: var(--muted); background: #f6f8f7; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+tbody tr:hover { background: #f8fbfa; }
 .right { text-align: right; }
-.best { font-weight: 730; color: var(--teal); }
+.price { font-family: var(--display); font-size: 16px; }
+.best { color: var(--teal); font-weight: 700; }
+.best::before { content: 'мин. '; font-family: var(--body); font-size: 11px; font-weight: 600; text-transform: uppercase; color: var(--teal); }
 .source { color: var(--teal); text-underline-offset: 3px; }
-.unavailable { color: #59666c; }
-.history-title { margin: 26px 0 12px; }
+.unavailable, .unavailable .source { color: #7b878c; }
+.unavailable .price { text-decoration: line-through; }
+.pill { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
+.pill.yes { background: var(--teal-soft); color: var(--teal-dark); }
+.pill.no { background: #eef0ef; color: #6c777b; }
+.stale { font-size: 11px; color: var(--amber); font-weight: 600; margin-left: 6px; }
+.history-title { margin: 34px 0 12px; }
+
+/* Календарь */
 .calendar-jump, .price-calendar a { color: var(--teal); text-underline-offset: 3px; }
 .calendar-jump { display: inline-block; margin-top: 8px; font-size: 14px; }
-.price-calendar {
-  max-width: 760px; margin: 26px 0 32px; padding: 22px;
-  border: 1px solid var(--line); border-radius: 7px; background: #fff;
-  scroll-margin-top: 12px;
-}
+.price-calendar { max-width: 780px; margin: 28px 0 32px; padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; scroll-margin-top: 12px; }
+.price-calendar h2 { margin-top: 0; }
 .calendar-period, .calendar-source, .calendar-key { color: var(--muted); font-size: 13px; line-height: 1.5; }
 .calendar-period { margin-top: 5px; }
-.calendar-selection {
-  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 12px 14px;
-  margin: 16px 0; background: #e8f3ef; color: #24514c; border-radius: 4px; font-size: 14px;
-}
+.calendar-selection { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 12px 14px; margin: 16px 0; background: var(--teal-soft); color: #24514c; border-radius: 8px; font-size: 14px; }
 .calendar-selection b { color: var(--ink); font-size: 18px; }
 .month-nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
-.month-nav h3 { margin: 0; font-size: 20px; }
+.month-nav h3 { margin: 0; font-family: var(--display); font-size: 20px; font-weight: 600; }
 .month-nav a { padding: 8px 0; font-size: 14px; }
 .month-nav a:last-child { justify-self: end; }
 .month-grid { table-layout: fixed; border-collapse: separate; border-spacing: 3px; margin: 8px 0; }
+.month-grid tbody tr:hover { background: transparent; }
 .month-grid th, .month-grid td { text-align: left; border: 0; padding: 0; white-space: normal; }
-.month-grid th { padding: 3px 7px; color: var(--muted); background: transparent; font-size: 12px; }
-.month-grid a { display: grid; gap: 3px; min-height: 48px; padding: 6px; text-decoration: none; border-radius: 4px; }
+.month-grid th { padding: 3px 7px; color: var(--muted); background: transparent; font-size: 11px; }
+.month-grid a { display: grid; gap: 3px; min-height: 48px; padding: 6px; text-decoration: none; border-radius: 6px; }
 .month-grid a:hover { box-shadow: inset 0 0 0 1px var(--teal); }
-.month-grid a[aria-current='date'] { outline: 2px solid var(--teal); outline-offset: -2px; }
+.month-grid a[aria-current='date'] { outline: 2px solid var(--amber); outline-offset: -2px; }
 .month-grid a span { font-size: 11px; }
 .month-grid a strong { font-size: 14px; white-space: nowrap; }
 .month-grid .archive-day { background: #edf4f1; color: #214944; }
@@ -99,21 +168,27 @@ thead th { color: var(--muted); background: #eef1ed; font-size: 13px; }
 .calendar-key i { display: inline-block; width: 10px; height: 10px; background: #edf4f1; border: 1px solid #91b1a8; }
 .calendar-key .direct-key { background: #cbe7eb; border-color: #6d9da4; }
 .calendar-source { margin-top: 7px; }
-.reading { max-width: 680px; }
-.reading h2 { margin: 24px 0 6px; }
+
+/* Страница «О данных» */
+.reading { max-width: 700px; }
+.reading h2 { margin: 26px 0 6px; font-size: 21px; }
 .reading p { margin-bottom: 12px; }
-footer { padding-block: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
-footer .shell { justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+footer { padding-block: 18px; background: var(--ink); color: #a9b9bd; font-size: 13px; }
+footer .shell { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
 @media (max-width: 720px) {
   .shell { width: calc(100% - 32px); }
-  .cards { grid-template-columns: 1fr; }
-  .filters, .date-form { flex-wrap: wrap; }
   input[type='search'] { width: 100%; }
-  .metrics div { padding-inline: 10px; }
-  .metrics dd { font-size: clamp(17px,4.6vw,26px); }
-  .metrics dt, .overline { font-size: 12px; }
+  .filters label:first-child { flex: 1 1 100%; }
+  .metrics { grid-template-columns: 1fr 1fr; }
+  .metric-main { grid-column: 1 / -1; }
+  .metrics div + div { border-left: 0; padding-left: 0; }
+  .metrics div:last-child { border-left: 1px solid var(--line); padding-left: 16px; }
+  .verdict { padding: 18px 16px 14px; }
+  .scale-shop { font-size: 11px; }
   nav { gap: 15px; }
-  th, td { padding-inline: 9px; }
+  th, td { padding-inline: 10px; }
 }
 @media (max-width: 540px) {
   .price-calendar { padding: 12px 8px; }
@@ -122,4 +197,8 @@ footer .shell { justify-content: space-between; gap: 12px; flex-wrap: wrap; }
   .month-grid a { padding: 5px 2px; min-height: 43px; }
   .month-grid a strong { font-size: clamp(9px, 2.6vw, 13px); }
   .month-nav h3 { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, button { transition: none; }
+  .card:hover { transform: none; }
 }
