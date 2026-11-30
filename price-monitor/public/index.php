@@ -44,6 +44,13 @@ try {
             $calendar = (new PriceCalendar($db))->forProduct($product['code'], $day);
             $title = $product['name'];
             break;
+        case 'api':
+            $product = $catalog->product(parameter('code'));
+            if ($product === null) {
+                throw new OutOfBoundsException('Товар с таким кодом отсутствует в каталоге.');
+            }
+            $payload = $catalog->snapshot($product, $day);
+            break;
         case 'about':
             $title = 'О данных';
             break;
@@ -52,6 +59,7 @@ try {
     }
     $db->commit();
 } catch (Throwable $error) {
+    $requestedApi = $page === 'api';
     if (isset($db) && $db->inTransaction()) {
         $db->rollBack();
     }
@@ -67,5 +75,14 @@ try {
     if ($status === 500) {
         error_log($error->getMessage());
     }
+    if ($requestedApi) {
+        $page = 'api';
+        $payload = ['error' => $message, 'status' => $status];
+    }
+}
+if ($page === 'api') {
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
+    return;
 }
 require dirname(__DIR__) . '/views/layout.php';

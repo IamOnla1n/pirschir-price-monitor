@@ -50,6 +50,13 @@ foreach ([
     expectSame([$stats['count'], $stats['min'], $stats['max'], $stats['spread']], $expected, "$code на $day");
 }
 
+$snapshot = $catalog->snapshot($catalog->product('ATLAS-1T'), '2026-11-25');
+expectSame(
+    [$snapshot['available_offers'], $snapshot['min_kop'], $snapshot['spread_kop'], count($snapshot['offers']), $snapshot['offers'][2]['in_stock']],
+    [2, 699000, 20000, 3, false],
+    'ответ API совпадает с карточкой'
+);
+
 $conflictDb = emptyCatalog($root);
 $conflictDb->exec("INSERT INTO observations (offer_id, day, price_kop, in_stock)
                     SELECT id, '2026-11-20', 900000, 1 FROM offers WHERE shop_code = 'MAYAK' AND sku = 'SSD-11'");

@@ -16,6 +16,7 @@
 <?php elseif ($calendar && $calendar['first_store']): ?>
 <p class="note">Первая прямая проверка магазинов — <a class="source" href="<?= linkTo(['page'=>'product','code'=>$product['code'],'date'=>$calendar['first_store']]) ?>"><?= h($calendar['first_store']) ?></a>.</p>
 <?php else: ?><p class="empty">К выбранной дате наблюдений по этой модели ещё нет.</p><?php endif; ?>
+<p class="note">Тот же срез в формате JSON: <a class="source" href="<?= linkTo(['page'=>'api','code'=>$product['code'],'date'=>$day]) ?>">?page=api&amp;code=<?= h($product['code']) ?>&amp;date=<?= h($day) ?></a></p>
 <?php if ($calendar && $offers) { require __DIR__ . '/price-calendar.php'; } ?>
 <?php if ($history || !$calendar): ?>
 <h2 class="history-title">История наблюдений</h2>

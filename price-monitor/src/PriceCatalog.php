@@ -78,6 +78,30 @@ final class PriceCatalog
         return $query->fetchAll();
     }
 
+    /** Ответ программного интерфейса: тот же срез, что и в карточке, без HTML. */
+    public function snapshot(array $product, string $day): array
+    {
+        $offers = $this->offers($product['code'], $day);
+        $stats = self::statistics($offers);
+        return [
+            'product' => ['code' => $product['code'], 'name' => $product['name'], 'category' => $product['category']],
+            'date' => $day,
+            'currency' => 'RUB',
+            'available_offers' => $stats['count'],
+            'min_kop' => $stats['min'],
+            'max_kop' => $stats['max'],
+            'spread_kop' => $stats['spread'],
+            'offers' => array_map(static fn(array $offer): array => [
+                'shop' => $offer['shop'],
+                'sku' => $offer['sku'],
+                'observed_on' => $offer['day'],
+                'price_kop' => (int) $offer['price_kop'],
+                'in_stock' => (int) $offer['in_stock'] === 1,
+                'source_url' => $offer['source_url'],
+            ], $offers),
+        ];
+    }
+
     public static function statistics(array $offers): array
     {
         $prices = [];
