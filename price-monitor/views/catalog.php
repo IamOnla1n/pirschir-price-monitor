@@ -9,8 +9,13 @@
 <?php foreach ($products as $item): ?>
   <a class="card" href="<?= linkTo(['page'=>'product','code'=>$item['code'],'date'=>$day]) ?>">
     <p class="overline"><?= h($item['category']) ?> · <?= $item['source_count'] ? 'Данные магазинов' : 'Учебный набор' ?></p><h2><?= h($item['name']) ?></h2><p class="code"><?= h($item['code']) ?></p>
-    <div class="card-price"><?= $item['minimum'] !== null ? 'от ' . money((int) $item['minimum']) : '—' ?></div>
-    <div class="card-foot"><span><?= $item['known_count'] ? 'В наличии у магазинов: ' . (int) $item['available_count'] : 'Наблюдений ещё нет' ?></span><span aria-hidden="true">→</span></div>
+    <?php if (!$item['known_count'] && $item['archive_price'] !== null): ?>
+      <div class="card-price"><?= money((int) $item['archive_price']) ?></div>
+      <div class="card-foot"><span>Архив за <?= h($item['archive_day']) ?></span><span aria-hidden="true">→</span></div>
+    <?php else: ?>
+      <div class="card-price"><?= $item['minimum'] !== null ? 'от ' . money((int) $item['minimum']) : '—' ?></div>
+      <div class="card-foot"><span><?= $item['known_count'] ? 'В наличии у магазинов: ' . (int) $item['available_count'] : 'Наблюдений ещё нет' ?></span><span aria-hidden="true">→</span></div>
+    <?php endif; ?>
   </a>
 <?php endforeach; ?>
 </div>

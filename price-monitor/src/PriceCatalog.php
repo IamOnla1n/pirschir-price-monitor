@@ -24,12 +24,16 @@ final class PriceCatalog
     {
         $query = $this->db->prepare(self::SNAPSHOT . <<<'SQL'
 
-            SELECT p.*, COUNT(s.offer_id) AS source_count, COUNT(l.offer_id) AS known_count,
+            SELECT p.*, a.day AS archive_day, a.price_kop AS archive_price,
+                   COUNT(s.offer_id) AS source_count, COUNT(l.offer_id) AS known_count,
                    SUM(CASE WHEN l.in_stock = 1 THEN 1 ELSE 0 END) AS available_count,
                    MIN(CASE WHEN l.in_stock = 1 THEN l.price_kop END) AS minimum
               FROM products p LEFT JOIN offers o ON o.product_code = p.code
               LEFT JOIN offer_sources s ON s.offer_id = o.id
               LEFT JOIN latest l ON l.offer_id = o.id
+              LEFT JOIN archive_prices a ON a.product_code = p.code AND a.day = (
+                  SELECT MAX(day) FROM archive_prices WHERE product_code = p.code AND day <= :day
+              )
              GROUP BY p.code, p.name, p.category ORDER BY p.code
             SQL);
         $query->execute(['day' => $day]);

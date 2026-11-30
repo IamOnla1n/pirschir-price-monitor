@@ -4,6 +4,7 @@ declare(strict_types=1);
 require_once dirname(__DIR__) . '/src/Database.php';
 require_once dirname(__DIR__) . '/src/ImportPrices.php';
 require_once dirname(__DIR__) . '/src/PriceCatalog.php';
+require_once dirname(__DIR__) . '/src/PriceCalendar.php';
 require_once dirname(__DIR__) . '/views/helpers.php';
 
 function parameter(string $name): string
@@ -40,6 +41,7 @@ try {
             $offers = $catalog->offers($product['code'], $day);
             $stats = PriceCatalog::statistics($offers);
             $history = $catalog->history($product['code'], $day);
+            $calendar = (new PriceCalendar($db))->forProduct($product['code'], $day);
             $title = $product['name'];
             break;
         case 'about':

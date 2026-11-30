@@ -65,6 +65,40 @@ thead th { color: var(--muted); background: #eef1ed; font-size: 13px; }
 .source { color: var(--teal); text-underline-offset: 3px; }
 .unavailable { color: #59666c; }
 .history-title { margin: 26px 0 12px; }
+.calendar-jump, .price-calendar a { color: var(--teal); text-underline-offset: 3px; }
+.calendar-jump { display: inline-block; margin-top: 8px; font-size: 14px; }
+.price-calendar {
+  max-width: 760px; margin: 26px 0 32px; padding: 22px;
+  border: 1px solid var(--line); border-radius: 7px; background: #fff;
+  scroll-margin-top: 12px;
+}
+.calendar-period, .calendar-source, .calendar-key { color: var(--muted); font-size: 13px; line-height: 1.5; }
+.calendar-period { margin-top: 5px; }
+.calendar-selection {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 12px 14px;
+  margin: 16px 0; background: #e8f3ef; color: #24514c; border-radius: 4px; font-size: 14px;
+}
+.calendar-selection b { color: var(--ink); font-size: 18px; }
+.month-nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+.month-nav h3 { margin: 0; font-size: 20px; }
+.month-nav a { padding: 8px 0; font-size: 14px; }
+.month-nav a:last-child { justify-self: end; }
+.month-grid { table-layout: fixed; border-collapse: separate; border-spacing: 3px; margin: 8px 0; }
+.month-grid th, .month-grid td { text-align: left; border: 0; padding: 0; white-space: normal; }
+.month-grid th { padding: 3px 7px; color: var(--muted); background: transparent; font-size: 12px; }
+.month-grid a { display: grid; gap: 3px; min-height: 48px; padding: 6px; text-decoration: none; border-radius: 4px; }
+.month-grid a:hover { box-shadow: inset 0 0 0 1px var(--teal); }
+.month-grid a[aria-current='date'] { outline: 2px solid var(--teal); outline-offset: -2px; }
+.month-grid a span { font-size: 11px; }
+.month-grid a strong { font-size: 14px; white-space: nowrap; }
+.month-grid .archive-day { background: #edf4f1; color: #214944; }
+.month-grid .direct-day { background: #cbe7eb; color: #10454e; }
+.month-grid .empty-day { background: #f5f6f5; color: #627071; }
+.calendar-key { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.calendar-key span { white-space: nowrap; }
+.calendar-key i { display: inline-block; width: 10px; height: 10px; background: #edf4f1; border: 1px solid #91b1a8; }
+.calendar-key .direct-key { background: #cbe7eb; border-color: #6d9da4; }
+.calendar-source { margin-top: 7px; }
 .reading { max-width: 680px; }
 .reading h2 { margin: 24px 0 6px; }
 .reading p { margin-bottom: 12px; }
@@ -80,4 +114,12 @@ footer .shell { justify-content: space-between; gap: 12px; flex-wrap: wrap; }
   .metrics dt, .overline { font-size: 12px; }
   nav { gap: 15px; }
   th, td { padding-inline: 9px; }
+}
+@media (max-width: 540px) {
+  .price-calendar { padding: 12px 8px; }
+  .month-grid { border-spacing: 2px; }
+  .month-grid th { padding-inline: 3px; }
+  .month-grid a { padding: 5px 2px; min-height: 43px; }
+  .month-grid a strong { font-size: clamp(9px, 2.6vw, 13px); }
+  .month-nav h3 { font-size: 17px; }
 }

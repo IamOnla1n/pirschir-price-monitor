@@ -12,7 +12,7 @@ function emptyCatalog(string $root): PDO
     // Каждое соединение получает отдельную временную базу в памяти процесса.
     putenv('PRICE_DB=:memory:');
     $db = Database::open();
-    foreach (['schema', 'catalog', 'capture', 'sources'] as $file) {
+    foreach (['schema', 'catalog', 'capture', 'sources', 'price_archive'] as $file) {
         $db->exec(file_get_contents($root . '/db/' . $file . '.sql'));
     }
     return $db;
@@ -63,3 +63,4 @@ expectSame((int) $conflictDb->query('SELECT count(*) FROM observations')->fetchC
 
 require __DIR__ . '/sources.php';
 require __DIR__ . '/history.php';
+require __DIR__ . '/calendar.php';
