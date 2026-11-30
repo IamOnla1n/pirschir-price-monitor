@@ -12,10 +12,10 @@ try {
         case 'init':
             $message = Database::write($db, function () use ($root, $db): string {
                 $version = (int) $db->query('PRAGMA user_version')->fetchColumn();
-                if ($version === 3) {
+                if ($version === 4) {
                     return 'База уже готова.';
                 }
-                if (!in_array($version, [0, 1, 2], true)) {
+                if (!in_array($version, [0, 1, 2, 3], true)) {
                     throw new RuntimeException('Неизвестная версия базы данных.');
                 }
                 if ($version === 0) {
@@ -27,11 +27,18 @@ try {
                     $db->exec(file_get_contents($root . '/db/capture.sql'));
                     [$demo] = ImportPrices::read($db, $root . '/data/demo.csv');
                 }
-                $db->exec(file_get_contents($root . '/db/sources.sql'));
-                RetailSources::register($db, $root . '/data/retail-sources.json');
-                [$retail] = ImportPrices::read($db, $root . '/data/retail-2026-11-26.csv');
-                $db->exec('PRAGMA user_version = 3');
-                return "База готова. Добавлено учебных наблюдений: $demo, наблюдений магазинов: $retail.";
+                $retail = 0;
+                if ($version < 3) {
+                    $db->exec(file_get_contents($root . '/db/sources.sql'));
+                    RetailSources::register($db, $root . '/data/retail-sources.json');
+                    [$retail] = ImportPrices::read($db, $root . '/data/retail-2026-11-26.csv');
+                }
+                $db->exec(file_get_contents($root . '/db/price_archive.sql'));
+                $db->exec(file_get_contents($root . '/data/razer-history-2026-11-30.sql'));
+                $retail += (int) $db->query('SELECT changes()')->fetchColumn();
+                $archived = (int) $db->query('SELECT COUNT(*) FROM archive_prices')->fetchColumn();
+                $db->exec('PRAGMA user_version = 4');
+                return "База готова. Добавлено учебных наблюдений: $demo, наблюдений магазинов: $retail. Дат в архиве: $archived.";
             });
             echo $message, PHP_EOL;
             break;
