@@ -14,6 +14,16 @@
       <?php if ($stats['count'] > 1 && $stats['min']): ?><p>+<?= round(100 * $stats['spread'] / $stats['min']) ?>% к минимуму</p><?php endif; ?></div>
   </dl>
   <?= priceScale($offers) ?>
+  <?php
+  $buy = null;
+  foreach ($offers as $offer) {
+      if ((int) $offer['in_stock'] === 1 && $offer['source_url'] && ($buy === null || (int) $offer['price_kop'] < (int) $buy['price_kop'])) {
+          $buy = $offer;
+      }
+  }
+  ?>
+  <?php if ($buy): ?><a class="buy" href="<?= h($buy['source_url']) ?>" target="_blank" rel="noopener noreferrer">Открыть в <?= h($buy['shop']) ?> за <?= money((int) $buy['price_kop']) ?> ↗</a>
+  <?php elseif ($offers && !array_filter(array_column($offers, 'source_url'))): ?><p class="demo-note">Учебный пример: магазины условные, ссылок на витрины нет.</p><?php endif; ?>
   <?php if ($offers): ?><p class="scale-key"><span><i class="in-stock"></i>в наличии</span><span><i class="sold-out"></i>нет в наличии — в расчёт не входит</span></p><?php endif; ?>
 </section>
 <?php if ($calendar): ?><a class="calendar-jump" href="#calendar">Календарь цен по месяцам ↓</a><?php endif; ?>

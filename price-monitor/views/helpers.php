@@ -41,15 +41,22 @@ function priceScale(array $offers): string
         static fn(array $g): string => implode(', ', $g['shops']) . ' — ' . money($g['price']) . ($g['stock'] ? '' : ', нет в наличии'),
         $groups
     ))) . '"><div class="scale-track">';
+    // Подпись «магазин и цена» ставится то над шкалой, то под ней. Если отметка той же
+    // стороны стоит слишком близко, подпись уходит на второй ярус и не накрывает соседнюю.
+    $lastOnSide = [];
     foreach ($groups as $i => $group) {
         $position = $high === $low ? 50 : 4 + 92 * ($group['price'] - $low) / ($high - $low);
+        $side = $i % 2 ? 'below' : 'above';
+        $tier = isset($lastOnSide[$side]) && $position - $lastOnSide[$side] < 16 ? ' tier2' : '';
+        $lastOnSide[$side] = $tier ? -100 : $position;
         $html .= sprintf(
-            '<div class="scale-mark %s %s" style="--x:%.2f%%"><span class="scale-shop">%s</span><i></i><span class="scale-price">%s</span></div>',
+            '<div class="scale-mark %s %s%s" style="--x:%.2f%%"><i></i><span class="scale-label"><b>%s</b>%s</span></div>',
             $group['stock'] ? 'in-stock' : 'sold-out',
-            $i % 2 ? 'flip' : '',
+            $side,
+            $tier,
             $position,
-            h(implode(', ', $group['shops'])),
-            h(money($group['price']))
+            h(money($group['price'])),
+            h(implode(', ', $group['shops']))
         );
     }
     return $html . '</div></div>';
