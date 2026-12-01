@@ -68,30 +68,41 @@ def uc(ax, x, y, s, w=400, h=84):
 
 
 def use_cases():
-    fig, ax = canvas(1650, 900)
-    ax.add_patch(FancyBboxPatch((300, 15), 1050, 870, boxstyle='round,pad=0,rounding_size=12', fc='none', ec=LINE, lw=1.8))
-    txt(ax, 825, 855, 'Веб-сервис анализа цен', bold=True, size=F + 3)
-    b = [uc(ax, 545, 760, 'Найти модификацию\nв каталоге'),
-         uc(ax, 545, 655, 'Просмотреть предложения\nна выбранную дату'),
-         uc(ax, 545, 550, 'Просмотреть историю\nи календарь цен'),
-         uc(ax, 545, 430, 'Получить срез цен\nв формате JSON')]
-    date = uc(ax, 1110, 655, 'Выбрать дату среза', w=380, h=70)
-    o = [uc(ax, 1105, 330, 'Загрузить прайс-лист\nиз CSV'),
-         uc(ax, 1105, 215, 'Зарегистрировать\nкарточки магазинов'),
-         uc(ax, 1105, 100, 'Обновить цены\nс сайтов магазинов')]
-    chk = uc(ax, 545, 215, 'Проверить артикул,\nдату, цену и наличие')
-    actor(ax, 140, 620, 'Закупщик\nстудии')
-    actor(ax, 140, 330, 'Внешняя\nпрограмма')
-    actor(ax, 1510, 215, 'Оператор\nданных')
+    fig, ax = canvas(1650, 1180)
+    ax.add_patch(FancyBboxPatch((300, 15), 1050, 1150, boxstyle='round,pad=0,rounding_size=12', fc='none', ec=LINE, lw=1.8))
+    txt(ax, 825, 1135, 'Веб-сервис анализа цен', bold=True, size=F + 3)
+    b = [uc(ax, 545, 1040, 'Найти модификацию\nв каталоге'),
+         uc(ax, 545, 935, 'Просмотреть предложения\nна выбранную дату'),
+         uc(ax, 545, 830, 'Просмотреть историю\nи календарь цен'),
+         uc(ax, 545, 710, 'Получить срез цен\nв формате JSON')]
+    date = uc(ax, 1110, 935, 'Выбрать дату среза', w=380, h=70)
+    o = [uc(ax, 1105, 560, 'Загрузить прайс-лист\nиз CSV'),
+         uc(ax, 1105, 445, 'Обновить цены\nс сайтов магазинов')]
+    a = [uc(ax, 1105, 300, 'Зарегистрировать\nкарточки магазинов'),
+         uc(ax, 1105, 185, 'Создать учётную\nзапись'),
+         uc(ax, 1105, 70, 'Просмотреть журнал\nдействий')]
+    chk = uc(ax, 545, 500, 'Проверить артикул,\nдату, цену и наличие')
+    login = uc(ax, 545, 250, 'Войти по логину\nи паролю')
+    actor(ax, 140, 900, 'Закупщик\nстудии')
+    actor(ax, 140, 610, 'Внешняя\nпрограмма')
+    actor(ax, 1510, 470, 'Оператор\nданных')
+    actor(ax, 1510, 150, 'Администратор')
     for u in b[:3]:
-        line(ax, [172, u[0] - u[2] / 2], [665, u[1]])
-    line(ax, [172, b[3][0] - b[3][2] / 2], [375, b[3][1]])
+        line(ax, [172, u[0] - u[2] / 2], [945, u[1]])
+    line(ax, [172, b[3][0] - b[3][2] / 2], [655, b[3][1]])
     for u in o:
-        line(ax, [1478, u[0] + u[2] / 2], [260, u[1]])
-    arrow(ax, (745, 655), (920, 655), style='->', dashed=True, label='«include»')
-    arrow(ax, (700, 457), (1020, 624), style='->', dashed=True, label='«include»', lpos=0.55, loff=(40, -10))
-    arrow(ax, (905, 330), (700, 242), style='->', dashed=True, label='«include»', lpos=0.5, loff=(25, 22))
-    arrow(ax, (905, 100), (700, 188), style='->', dashed=True, label='«include»', lpos=0.5, loff=(25, -22))
+        line(ax, [1478, u[0] + u[2] / 2], [515, u[1]])
+    for u in a:
+        line(ax, [1478, u[0] + u[2] / 2], [195, u[1]])
+    # Обобщение: администратор наследует варианты использования оператора.
+    ax.add_patch(FancyArrowPatch((1510, 262), (1510, 368), arrowstyle='-|>,head_width=8,head_length=14', mutation_scale=1,
+                                 color=LINE, lw=1.8, fc='white'))
+    arrow(ax, (745, 935), (920, 935), style='->', dashed=True, label='«include»')
+    arrow(ax, (700, 737), (1020, 904), style='->', dashed=True, label='«include»', lpos=0.55, loff=(40, -10))
+    arrow(ax, (905, 560), (700, 527), style='->', dashed=True, label='«include»', lpos=0.5, loff=(5, 24))
+    arrow(ax, (905, 445), (700, 473), style='->', dashed=True, label='«include»', lpos=0.5, loff=(5, -24))
+    arrow(ax, (905, 300), (745, 262), style='->', dashed=True, label='«include»', lpos=0.5, loff=(0, 22))
+    arrow(ax, (980, 412), (690, 280), style='->', dashed=True, label='«include»', lpos=0.3, loff=(-10, 14))
     fig.savefig(OUT + 'usecase.png', dpi=100)
 
 
@@ -102,24 +113,25 @@ def classes():
     txt(ax, 800, 922, 'Модель', bold=True, size=F + 3)
     txt(ax, 1445, 905, 'Представление', bold=True, size=F + 3)
     txt(ax, 1445, 495, 'Хранилище', bold=True, size=F + 3)
-    box(ax, 15, 560, 350, 310, 'public/index.php', ['page: catalog,', 'product, about, api', 'ответы 400 и 404', 'HTML или JSON'])
-    box(ax, 15, 130, 350, 310, 'bin/console.php', ['init', 'import файл.csv', 'register файл.json', 'refresh'])
+    box(ax, 15, 560, 350, 310, 'public/index.php', ['GET: catalog, product,', 'about, api, login, admin', 'POST: login, logout, admin', 'ответы 400, 403, 404', 'HTML или JSON'], step=34)
+    box(ax, 15, 130, 350, 310, 'bin/console.php', ['init', 'import файл.csv', 'register файл.json', 'refresh', 'user логин роль пароль'], step=34)
     ax.add_patch(FancyBboxPatch((450, 105), 700, 780, boxstyle='round,pad=0,rounding_size=12', fc='none', ec=LINE, lw=1.5,
                                 linestyle=(0, (6, 4))))
-    box(ax, 470, 600, 660, 270, 'PriceCatalog', ['products(day, search)', 'offers(code, day)', 'history(code, day)', 'snapshot(product, day)', 'statistics(offers)'], step=34)
-    box(ax, 470, 400, 320, 170, 'PriceCalendar', ['forProduct()', 'nearbyDate()'])
-    box(ax, 810, 400, 320, 170, 'Database', ['open()', 'write()'])
-    box(ax, 470, 125, 320, 245, 'ImportPrices', ['validDay(day)', 'read(db, file)'])
-    box(ax, 810, 125, 320, 245, 'RetailSources', ['register()', 'observation()', 'refresh()'])
-    box(ax, 1250, 560, 390, 310, 'views/*.php', ['layout.php', 'catalog.php', 'product.php', 'price-calendar.php', 'about.php, error.php', 'helpers.php'], step=34)
-    box(ax, 1250, 125, 390, 340, 'SQLite', ['products, shops', 'offers', 'observations', 'offer_sources', 'archive_sources', 'archive_prices'], step=36)
+    box(ax, 470, 640, 660, 230, 'PriceCatalog', ['products(day, search)', 'offers(code, day), history(code, day)', 'snapshot(product, day)', 'statistics(offers)'], step=34)
+    box(ax, 470, 465, 240, 150, 'PriceCalendar', ['forProduct()'])
+    box(ax, 722, 465, 190, 150, 'Database', ['open()', 'write()'])
+    box(ax, 924, 465, 206, 150, 'Access', ['can(role, right)', 'authenticate()'])
+    box(ax, 470, 125, 320, 315, 'ImportPrices', ['validDay(day)', 'read(db, file)'])
+    box(ax, 810, 125, 320, 315, 'RetailSources', ['register()', 'observation()', 'refresh()'])
+    box(ax, 1250, 560, 390, 310, 'views/*.php', ['layout, catalog, product', 'price-calendar', 'login, admin', 'about, error', 'helpers.php'], step=34)
+    box(ax, 1250, 125, 390, 340, 'SQLite', ['products, shops, offers', 'observations', 'offer_sources', 'archive_sources,', '  archive_prices', 'users, audit_log'], step=36)
     arrow(ax, (365, 715), (450, 715), label='вызов', loff=(0, 18))
     arrow(ax, (365, 285), (450, 285), label='вызов', loff=(0, 18))
     line(ax, [190, 190, 1445, 1445], [870, 950, 950, 925])
     ax.add_patch(FancyArrowPatch((1445, 930), (1445, 870), arrowstyle='-|>', mutation_scale=22, color=LINE, lw=1.8))
     txt(ax, 800, 950, 'данные для шаблона', size=F - 2, bbox=dict(fc='white', ec='none', pad=2))
     arrow(ax, (1150, 300), (1250, 300), label='SQL', loff=(0, 18))
-    txt(ax, 800, 60, 'RetailSources читает карточки 4FRAG и XCOM-SHOP по HTTPS (cURL)', size=F - 1)
+    txt(ax, 800, 60, 'RetailSources читает карточки 4FRAG, XCOM-SHOP и KNS по HTTPS (cURL)', size=F - 1)
     fig.savefig(OUT + 'classes.png', dpi=100)
 
 
