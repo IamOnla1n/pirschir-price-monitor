@@ -185,6 +185,36 @@ tbody tr:hover { background: #f8fbfa; }
 .reading h2 { margin: 26px 0 6px; font-size: 21px; }
 .reading p { margin-bottom: 12px; }
 
+/* Вход и управление */
+.topbar nav { align-items: center; }
+.who { font-size: 13px; color: #9fb4b8; }
+.logout { margin: 0; }
+.logout button { min-height: 30px; padding: 4px 12px; font-size: 13px; background: transparent; border: 1px solid #4f6a70; color: #c5d3d6; }
+.logout button:hover { background: #22363d; }
+.login { max-width: 560px; }
+.login-form { display: grid; gap: 14px; margin: 22px 0 14px; padding: 22px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.login-form button { justify-self: start; }
+code { font-family: var(--mono); font-size: .92em; background: #e8eeec; padding: 1px 5px; border-radius: 4px; }
+.flash { padding: 12px 16px; border-radius: 8px; margin: 16px 0; font-size: 15px; }
+.flash.ok { background: var(--teal-soft); color: var(--teal-dark); }
+.flash.error { background: #fbe9dd; color: #8a3f06; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 18px 0 6px; }
+.stats div { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.stats dt { font-size: 13px; color: var(--muted); }
+.stats dd { font-family: var(--display); font-size: 26px; font-weight: 600; margin-top: 4px; }
+.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-top: 14px; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.panel h2 { margin: 0 0 6px; font-size: 19px; }
+.panel form { display: grid; gap: 12px; margin-top: 8px; }
+.panel form button { justify-self: start; }
+.user-form { grid-template-columns: 1fr 1fr; }
+.user-form button { grid-column: 1 / -1; }
+select { border-radius: 8px; min-height: 42px; padding: 8px 12px; font: inherit; font-size: 15px; border: 1px solid #b9c7c4; background: #fff; }
+input[type='file'] { padding: 7px; }
+.center { text-align: center; }
+.rights .yes { color: var(--teal); font-weight: 700; }
+.rights .no { color: var(--faint); }
+
 footer { padding-block: 18px; background: var(--ink); color: #a9b9bd; font-size: 13px; }
 footer .shell { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 

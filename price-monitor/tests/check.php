@@ -75,3 +75,4 @@ expectSame((int) $conflictDb->query('SELECT count(*) FROM observations')->fetchC
 require __DIR__ . '/sources.php';
 require __DIR__ . '/history.php';
 require __DIR__ . '/calendar.php';
+require __DIR__ . '/access.php';
