@@ -43,17 +43,15 @@ if ($demo) {
       <span class="badge"><?= $item['source_count'] ? (int) $item['source_count'] . ' магазина' : 'Учебный набор' ?></span>
       <h3><?= h($item['name']) ?></h3>
       <span class="code"><?= h($item['code']) ?></span>
-      <?php if (!$item['known_count'] && $item['archive_price'] !== null): ?>
-        <div class="card-price"><?= money((int) $item['archive_price']) ?></div>
+      <?php if (!$item['known_count']): ?>
+        <div class="card-price"><?= money($item['archive_price']) ?></div>
         <div class="mini-scale empty" aria-hidden="true"></div>
-        <p class="card-foot">Архивная цена за <?= h($item['archive_day']) ?></p>
+        <p class="card-foot"><?= $item['archive_price'] === null ? 'Наблюдений ещё нет' : 'Архивная цена за ' . h($item['archive_day']) ?></p>
       <?php else: ?>
         <div class="card-price"><?= $item['minimum'] !== null ? '<small>от</small> ' . money((int) $item['minimum']) : '<span class="none">нет в наличии</span>' ?></div>
         <?= miniScale($item['available_prices']) ?>
         <p class="card-foot">
-          <?php if (!$item['known_count']): ?>Наблюдений ещё нет
-          <?php else: ?>В наличии <?= (int) $item['available_count'] ?> из <?= (int) $item['known_count'] ?><?php if ($item['maximum'] !== null && $item['maximum'] !== $item['minimum']): ?> · до <?= money((int) $item['maximum']) ?><?php endif; ?>
-          <?php endif; ?>
+          В наличии <?= (int) $item['available_count'] ?> из <?= (int) $item['known_count'] ?><?php if ($item['maximum'] !== null && $item['maximum'] !== $item['minimum']): ?> · до <?= money((int) $item['maximum']) ?><?php endif; ?>
         </p>
       <?php endif; ?>
     </a>

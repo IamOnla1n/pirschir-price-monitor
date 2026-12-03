@@ -24,9 +24,18 @@ expectSame([$november['observation']['store_count'], $november['observation']['s
     [2, 520000, null], 'последняя дата показывает две прямые проверки');
 expectSame(PriceCatalog::statistics($calendarCatalog->offers($mic, '2026-11-30')),
     ['count'=>2, 'min'=>520000, 'max'=>599000, 'spread'=>79000], 'разброс прямых цен за 30 ноября');
-$before = $calendarModel->forProduct($mic, '2026-07-01');
-expectSame([$before['observation'], $before['previous'], $before['next']],
-    [null, null, '2026-08-27'], 'ранняя дата ведёт к первому подтверждённому дню');
+require_once $root . '/views/helpers.php';
+$day = '2026-07-01';
+$search = $mic;
+$before = $calendarModel->forProduct($mic, $day);
+$products = $calendarCatalog->products($day, $search);
+ob_start();
+require $root . '/views/catalog.php';
+$catalogHtml = ob_get_clean();
+expectSame([
+    $before['observation'], $before['previous'], $before['next'],
+    str_contains($catalogHtml, 'Наблюдений ещё нет'), str_contains($catalogHtml, 'нет в наличии'),
+], [null, null, '2026-08-27', true, false], 'до первого наблюдения каталог и календарь показывают отсутствие данных');
 expectSame($calendarModel->forProduct($mic, '2027-01-03')['previous'], '2026-11-30', 'возврат к концу истории');
 expectSame($calendarModel->forProduct('ATLAS-1T', '2026-10-01'), null, 'учебные карточки без внешнего архива');
 $item = $calendarCatalog->products('2026-09-25', $mic)[0];
